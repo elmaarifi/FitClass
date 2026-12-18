@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { BrowserRouter } from "react-router-dom";
 import type { Exercise, Workout } from "./types";
-import { SiteHeader } from "./components/SiteHeader";
-import { WorkoutCard } from "./components/WorkoutCard";
-import { WorkoutIntro } from "./components/WorkoutIntro";
+import { AppRoutes } from "./router";
 import { initialWorkout } from "./data/workout";
 
 function isExercise(value: unknown): value is Exercise {
@@ -83,13 +82,9 @@ function App() {
   }
 
   return (
-    <main className="page-shell">
-      <SiteHeader />
-      <section className="workout-section" aria-labelledby="page-title">
-        <WorkoutIntro />
-        <WorkoutCard workout={workout} loadError={loadError} onAddExercise={handleAddExercise} />
-      </section>
-    </main>
+    <BrowserRouter>
+      <AppRoutes workout={workout} loadError={loadError} onAddExercise={handleAddExercise} />
+    </BrowserRouter>
   );
 }
 
