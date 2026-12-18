@@ -239,6 +239,76 @@ body {
   text-align: right;
 }
 
+.exercise-load-status,
+.exercise-form-status {
+  min-height: 1.2em;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.exercise-load-status.is-error,
+.exercise-form-status.is-error {
+  color: #9d5555;
+}
+
+.exercise-form {
+  margin-top: 14px;
+  padding: 17px;
+  border: 1px solid rgb(51 75 64 / 9%);
+  border-radius: 15px;
+  background: var(--cream);
+}
+
+.exercise-form label {
+  display: block;
+  color: var(--sage-900);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.exercise-form-row {
+  display: flex;
+  gap: 9px;
+  margin-top: 9px;
+}
+
+.exercise-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 11px 12px;
+  border: 1px solid var(--beige);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.84rem;
+}
+
+.exercise-form input:focus-visible,
+.exercise-form button:focus-visible {
+  outline: 3px solid rgb(88 118 101 / 28%);
+  outline-offset: 2px;
+}
+
+.exercise-form button {
+  padding: 0 15px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--sage-900);
+  color: var(--paper);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background-color 160ms ease;
+}
+
+.exercise-form button:hover {
+  background: var(--sage-700);
+}
+
 .card-note {
   display: flex;
   align-items: center;
@@ -288,5 +358,13 @@ body {
     grid-template-columns: 25px minmax(0, 1fr) auto;
     gap: 7px;
     font-size: 0.81rem;
+  }
+
+  .exercise-form-row {
+    flex-direction: column;
+  }
+
+  .exercise-form button {
+    min-height: 42px;
   }
 }
