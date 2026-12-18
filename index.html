@@ -3,9 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FitClass</title>
+    <meta name="theme-color" content="#f7f4ec" />
+    <title>FitClass — Women's Fitness Management</title>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <h1>FitClass</h1>
+    <main class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html" aria-label="FitClass home">
+          <span class="brand-mark" aria-hidden="true">F</span>
+          <span>FitClass</span>
+        </a>
+        <p class="community-label">Women's Fitness Management</p>
+      </header>
+
+      <section class="workout-section" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">MOVE WITH PURPOSE</p>
+          <h1 id="page-title">Your workout</h1>
+          <p class="intro-copy">A little time for strength, balance, and you.</p>
+        </div>
+
+        <article class="workout-card" aria-labelledby="workout-name">
+          <div class="card-topline">
+            <span class="workout-label">WORKOUT PLAN</span>
+            <span class="card-flower" aria-hidden="true">✳</span>
+          </div>
+
+          <h2 id="workout-name">Strength &amp; Balance</h2>
+          <p class="workout-description">A steady full-body session to build strength and feel grounded.</p>
+
+          <div class="duration" aria-label="Workout duration: 35 minutes">
+            <span class="duration-number">35</span>
+            <span class="duration-unit">minutes</span>
+          </div>
+
+          <div class="exercise-heading">
+            <h3>Today's exercises</h3>
+            <span>4 moves</span>
+          </div>
+          <ol class="exercise-list">
+            <li><span class="exercise-number">01</span><span>Bodyweight squats</span><span class="exercise-time">3 × 12</span></li>
+            <li><span class="exercise-number">02</span><span>Glute bridges</span><span class="exercise-time">3 × 15</span></li>
+            <li><span class="exercise-number">03</span><span>Standing lunges</span><span class="exercise-time">3 × 10 each</span></li>
+            <li><span class="exercise-number">04</span><span>Bird-dog holds</span><span class="exercise-time">3 × 8 each</span></li>
+          </ol>
+
+          <p class="card-note"><span aria-hidden="true">♥</span> Take each movement at your own pace.</p>
+        </article>
+      </section>
+    </main>
   </body>
 </html>

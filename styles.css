@@ -1,0 +1,285 @@
+:root {
+  color-scheme: light;
+  --sage-900: #334b40;
+  --sage-700: #587665;
+  --sage-200: #dce8dc;
+  --cream: #f7f4ec;
+  --paper: #fffefa;
+  --beige: #ede7d9;
+  --pink: #e8b9b5;
+  --ink: #29372f;
+  --muted: #788178;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgb(232 185 181 / 18%), transparent 28rem),
+    var(--cream);
+  color: var(--ink);
+  font-family: "Aptos", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-shell {
+  width: min(100% - 48px, 1080px);
+  margin: 0 auto;
+}
+
+.site-header {
+  display: flex;
+  min-height: 92px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(51 75 64 / 12%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--sage-900);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sage-900);
+  color: var(--paper);
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+.community-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.workout-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(360px, 1fr);
+  gap: clamp(40px, 8vw, 112px);
+  align-items: center;
+  padding: clamp(56px, 10vh, 100px) 0;
+}
+
+.intro {
+  padding-bottom: 28px;
+}
+
+.eyebrow,
+.workout-label {
+  color: var(--sage-700);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+}
+
+.intro h1 {
+  max-width: 420px;
+  margin: 0;
+  color: var(--sage-900);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.intro-copy {
+  max-width: 300px;
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.workout-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 42px);
+  border: 1px solid rgb(51 75 64 / 9%);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: 0 24px 70px rgb(51 75 64 / 9%);
+}
+
+.card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.workout-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 29px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--sage-200);
+  font-size: 0.62rem;
+  letter-spacing: 0.11em;
+}
+
+.card-flower {
+  color: var(--pink);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.workout-card h2 {
+  margin: 24px 0 8px;
+  color: var(--sage-900);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.workout-description {
+  max-width: 390px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.duration {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 27px 0 28px;
+  padding: 15px 0;
+  border-top: 1px solid var(--beige);
+  border-bottom: 1px solid var(--beige);
+  color: var(--sage-900);
+}
+
+.duration-number {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.1rem;
+  line-height: 1;
+}
+
+.duration-unit {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.exercise-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.exercise-heading h3 {
+  margin: 0;
+  color: var(--sage-900);
+  font-size: 0.98rem;
+}
+
+.exercise-heading > span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.exercise-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exercise-list li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+  min-height: 50px;
+  border-bottom: 1px solid rgb(237 231 217 / 78%);
+  font-size: 0.88rem;
+}
+
+.exercise-number {
+  color: var(--sage-700);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.8rem;
+}
+
+.exercise-time {
+  color: var(--muted);
+  font-size: 0.73rem;
+  text-align: right;
+}
+
+.card-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 21px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.card-note span {
+  color: #cf8e8e;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 760px) {
+  .workout-section {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 56px;
+  }
+
+  .intro {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-shell {
+    width: min(100% - 32px, 1080px);
+  }
+
+  .site-header {
+    min-height: 74px;
+  }
+
+  .community-label {
+    max-width: 130px;
+    font-size: 0.68rem;
+    text-align: right;
+  }
+
+  .workout-card {
+    padding: 25px 21px;
+  }
+
+  .exercise-list li {
+    grid-template-columns: 25px minmax(0, 1fr) auto;
+    gap: 7px;
+    font-size: 0.81rem;
+  }
+}
