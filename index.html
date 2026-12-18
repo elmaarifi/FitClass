@@ -5,71 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f4ec" />
     <title>FitClass — Women's Fitness Management</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
-    <main class="page-shell">
-      <header class="site-header">
-        <a class="brand" href="index.html" aria-label="FitClass home">
-          <span class="brand-mark" aria-hidden="true">F</span>
-          <span>FitClass</span>
-        </a>
-        <p class="community-label">Women's Fitness Management</p>
-      </header>
-
-      <section class="workout-section" aria-labelledby="page-title">
-        <div class="intro">
-          <p class="eyebrow">MOVE WITH PURPOSE</p>
-          <h1 id="page-title">Your workout</h1>
-          <p class="intro-copy">A little time for strength, balance, and you.</p>
-        </div>
-
-        <article class="workout-card" aria-labelledby="workout-name">
-          <div class="card-topline">
-            <span class="workout-label">WORKOUT PLAN</span>
-            <span class="card-flower" aria-hidden="true">✳</span>
-          </div>
-
-          <h2 id="workout-name">Strength &amp; Balance</h2>
-          <p class="workout-description">A steady full-body session to build strength and feel grounded.</p>
-
-          <div class="duration" aria-label="Workout duration: 35 minutes">
-            <span class="duration-number">35</span>
-            <span class="duration-unit">minutes</span>
-          </div>
-
-          <p class="workout-summary" id="workout-summary" aria-live="polite"></p>
-
-          <div class="exercise-heading">
-            <h3>Today's exercises</h3>
-            <span id="exercise-count">4 moves</span>
-          </div>
-          <ol class="exercise-list" id="exercise-list" aria-live="polite" aria-label="Workout exercises"></ol>
-
-          <p class="exercise-load-status" id="exercise-load-status" role="status" aria-live="polite"></p>
-
-          <form class="exercise-form" id="exercise-form">
-            <label for="exercise-name">Add an exercise</label>
-            <div class="exercise-form-row">
-              <input
-                id="exercise-name"
-                name="exerciseName"
-                type="text"
-                maxlength="80"
-                placeholder="e.g. Wall sit"
-                autocomplete="off"
-                required
-              />
-              <button type="submit">Add exercise</button>
-            </div>
-            <p class="exercise-form-status" id="exercise-form-status" role="status" aria-live="polite"></p>
-          </form>
-
-          <p class="card-note"><span aria-hidden="true">♥</span> Take each movement at your own pace.</p>
-        </article>
-      </section>
-    </main>
-    <script src="build/script.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
