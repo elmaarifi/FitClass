@@ -2,6 +2,7 @@ export interface Member {
   id: string;
   name: string;
   email: string;
+  fitnessGoal: string;
 }
 
 export interface Exercise {
@@ -11,7 +12,10 @@ export interface Exercise {
 }
 
 export interface Workout {
+  id: string;
   name: string;
   durationMinutes: number;
+  focus: string;
+  description: string;
   exercises: Exercise[];
 }

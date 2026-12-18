@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { BrowserRouter } from "react-router-dom";
 import type { Exercise, Workout } from "./types";
 import { AppRoutes } from "./router";
-import { initialWorkout } from "./data/workout";
+import { additionalWorkouts, initialWorkout } from "./data/workout";
 
 function isExercise(value: unknown): value is Exercise {
   if (typeof value !== "object" || value === null || Array.isArray(value)) {
@@ -83,7 +83,12 @@ function App() {
 
   return (
     <BrowserRouter>
-      <AppRoutes workout={workout} loadError={loadError} onAddExercise={handleAddExercise} />
+      <AppRoutes
+        workout={workout}
+        additionalWorkouts={additionalWorkouts}
+        loadError={loadError}
+        onAddExercise={handleAddExercise}
+      />
     </BrowserRouter>
   );
 }
