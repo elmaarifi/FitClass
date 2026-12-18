@@ -186,6 +186,13 @@ body {
   font-size: 0.88rem;
 }
 
+.workout-summary {
+  margin: -14px 0 25px;
+  color: var(--sage-700);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
 .exercise-heading {
   display: flex;
   align-items: baseline;
