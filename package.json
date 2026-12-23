@@ -2,24 +2,12 @@
   "name": "fitclass",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
+  "workspaces": ["web", "api"],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --project tsconfig.json && vite build",
-    "typecheck": "tsc --project tsconfig.json"
-  },
-  "dependencies": {
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "react-router-dom": "7.18.8"
-  },
-  "devDependencies": {
-    "@types/react": "19.3.4",
-    "@types/react-dom": "19.3.0",
-    "@tailwindcss/vite": "4.3.5",
-    "@vitejs/plugin-react": "6.3.1",
-    "tailwindcss": "4.3.5",
-    "typescript": "7.1.2",
-    "vite": "8.4.4"
+    "dev": "npm run dev --workspace web",
+    "dev:web": "npm run dev --workspace web",
+    "dev:api": "npm run dev --workspace api",
+    "typecheck": "npm run typecheck --workspaces",
+    "build": "npm run build --workspaces"
   }
 }
