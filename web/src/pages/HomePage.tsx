@@ -1,14 +1,10 @@
 import { Link } from "react-router-dom";
-import type { Workout } from "../types";
 import { sampleMembers } from "../data/member";
+import { useWorkouts } from "../hooks/useWorkouts";
+import { WorkoutQueryMessage } from "../components/WorkoutQueryMessage";
 
-interface HomePageProps {
-  workout: Workout;
-  additionalWorkouts: Workout[];
-}
-
-export function HomePage({ workout, additionalWorkouts }: HomePageProps) {
-  const workouts = [workout, ...additionalWorkouts];
+export function HomePage() {
+  const query = useWorkouts();
 
   return (
     <div className="space-y-12 py-10 sm:py-14">
@@ -41,16 +37,17 @@ export function HomePage({ workout, additionalWorkouts }: HomePageProps) {
           </div>
           <Link className="hidden text-sm font-semibold text-sage-700 underline decoration-sage-700/30 underline-offset-4 hover:text-sage-900 sm:inline" to="/workouts">All workouts</Link>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {workouts.map((workout) => (
+        {query.isPending ? <WorkoutQueryMessage state="loading" />
+          : query.isError ? <WorkoutQueryMessage state="error" onRetry={() => { void query.refetch(); }} />
+          : query.data.length === 0 ? <WorkoutQueryMessage state="empty" />
+          : <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {query.data.map((workout) => (
             <Link key={workout.id} className="group rounded-2xl border border-sage-900/10 bg-paper p-5 no-underline shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg" to="/workouts">
-              <p className="text-[0.65rem] font-bold uppercase tracking-[0.12em] text-sage-700">{workout.focus}</p>
               <h3 className="mt-3 font-display text-2xl text-sage-900">{workout.name}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted">{workout.description}</p>
               <p className="mt-5 text-xs font-semibold text-sage-700">{workout.durationMinutes} min <span aria-hidden="true">·</span> {workout.exercises.length} exercises</p>
             </Link>
           ))}
-        </div>
+        </div>}
       </section>
 
       <section aria-labelledby="community-title">

@@ -37,4 +37,12 @@ npm run db:inspect --workspace api
 
 `db:deploy` applies the existing migration to the configured database. Use `npm run db:migrate --workspace api` during development when creating a new migration after a schema change.
 
-The seed uses fixed IDs and upserts, so running it again updates the same sample records. `db:inspect` prints members and workouts with their exercises. The frontend still uses its existing local data. The health endpoint remains available at `http://localhost:3000/api/health`.
+The seed uses fixed IDs and upserts, so running it again updates the same sample records. `db:inspect` prints members and workouts with their exercises. The health endpoint remains available at `http://localhost:3000/api/health`.
+
+## Workout API
+
+Start the API and web app in separate terminals with `npm run dev:api` and `npm run dev:web`. Open `http://localhost:3000/api/workouts` to inspect the JSON returned from PostgreSQL. The Home and Workouts pages load this endpoint with TanStack Query.
+
+The frontend defaults to `/api`, which Vite proxies to `http://localhost:3000` during development. To configure the base URL, copy `web/.env.example` to `web/.env` and edit `VITE_API_BASE_URL`. In production, configure your hosting server to forward `/api` to the API, or provide an API URL with an appropriate cross-origin configuration. Never put database credentials in frontend environment variables.
+
+The exercise form on Workouts adds a temporary item to the current page only. It does not write to PostgreSQL.

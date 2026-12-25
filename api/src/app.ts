@@ -1,11 +1,14 @@
 import express from "express";
 import type { ErrorRequestHandler } from "express";
+import { workoutRoutes } from "./routes/workoutRoutes.js";
 
 export const app = express();
 
 app.get("/api/health", (_request, response) => {
   response.json({ status: "ok", message: "FitClass API is running" });
 });
+
+app.use("/api/workouts", workoutRoutes);
 
 app.use((_request, response) => {
   response.status(404).json({ error: "Route not found" });

@@ -6,16 +6,15 @@ export interface Member {
 }
 
 export interface Exercise {
+  id: string;
   name: string;
-  sets?: number;
-  reps?: number;
+  sets: number | null;
+  repetitions: number | null;
 }
 
 export interface Workout {
   id: string;
   name: string;
   durationMinutes: number;
-  focus: string;
-  description: string;
   exercises: Exercise[];
 }

@@ -1,4 +1,5 @@
 import { app } from "./app.js";
+import { database } from "./db.js";
 
 const port = Number(process.env.PORT ?? 3000);
 
@@ -15,3 +16,12 @@ server.on("error", (error: Error) => {
   console.error("Could not start the FitClass API:", error.message);
   process.exitCode = 1;
 });
+
+async function shutdown(): Promise<void> {
+  server.close(() => {
+    void database.$disconnect();
+  });
+}
+
+process.once("SIGINT", () => { void shutdown(); });
+process.once("SIGTERM", () => { void shutdown(); });
