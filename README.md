@@ -18,3 +18,23 @@ Open `http://localhost:5173` for the frontend and `http://localhost:3000/api/hea
 ## Checks and builds
 
 Run `npm run typecheck` to check both TypeScript projects and `npm run build` to build both applications. After building, start the API with `npm run start --workspace api`.
+
+## PostgreSQL and Prisma
+
+Install PostgreSQL and start its server. In pgAdmin, create a database named `fitclass` and use a PostgreSQL account that can create tables in it. The account used by `prisma migrate dev` also needs permission to create a shadow database.
+
+Copy `api/.env.example` to `api/.env` if the file does not already exist. Replace `USER` and `PASSWORD` with your local database credentials. Update the host and port if needed. URL-encode special characters in the username or password. Keep `api/.env` private and out of Git.
+
+From the project root, run these commands after `npm install`.
+
+```bash
+npm run db:validate --workspace api
+npm run db:generate --workspace api
+npm run db:deploy --workspace api
+npm run db:seed --workspace api
+npm run db:inspect --workspace api
+```
+
+`db:deploy` applies the existing migration to the configured database. Use `npm run db:migrate --workspace api` during development when creating a new migration after a schema change.
+
+The seed uses fixed IDs and upserts, so running it again updates the same sample records. `db:inspect` prints members and workouts with their exercises. The frontend still uses its existing local data. The health endpoint remains available at `http://localhost:3000/api/health`.

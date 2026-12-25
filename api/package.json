@@ -5,16 +5,24 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "typecheck": "tsc --project tsconfig.json --noEmit",
-    "build": "tsc --project tsconfig.json",
-    "start": "node dist/server.js"
+    "typecheck": "prisma generate && tsc --project tsconfig.json --noEmit && tsc --project tsconfig.prisma.json",
+    "build": "prisma generate && tsc --project tsconfig.json",
+    "start": "node dist/server.js",
+    "db:validate": "prisma validate",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "node --env-file-if-exists=.env --import tsx prisma/seed.ts",
+    "db:inspect": "node --env-file-if-exists=.env --import tsx prisma/verify.ts"
   },
   "dependencies": {
+    "@prisma/client": "6.12.0",
     "express": "^5.1.0"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
     "@types/node": "^22.0.0",
+    "prisma": "6.12.0",
     "tsx": "^4.19.0",
     "typescript": "7.1.2"
   }

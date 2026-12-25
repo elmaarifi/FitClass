@@ -1,0 +1,78 @@
+import { database } from "../src/db.js";
+
+const members = [
+  { id: "member-001", name: "Lina Dervishi", email: "lina@example.com" },
+  { id: "member-002", name: "Arta Krasniqi", email: "arta@example.com" },
+  { id: "member-003", name: "Mira Hoxha", email: "mira@example.com" },
+];
+
+const workouts = [
+  {
+    id: "strength-balance",
+    name: "Strength & Balance",
+    durationMinutes: 35,
+    exercises: [
+      { id: "strength-squats", name: "Bodyweight squats", sets: 3, repetitions: 12 },
+      { id: "strength-bridges", name: "Glute bridges", sets: 3, repetitions: 15 },
+      { id: "strength-lunges", name: "Standing lunges", sets: 3, repetitions: 10 },
+    ],
+  },
+  {
+    id: "morning-mobility",
+    name: "Morning Mobility",
+    durationMinutes: 20,
+    exercises: [
+      { id: "mobility-cat-cow", name: "Cat-cow stretches", sets: 2, repetitions: 10 },
+      { id: "mobility-side-bends", name: "Standing side bends", sets: 2, repetitions: 8 },
+    ],
+  },
+  {
+    id: "low-impact-cardio",
+    name: "Low-Impact Cardio",
+    durationMinutes: 30,
+    exercises: [
+      { id: "cardio-step-taps", name: "Step-back taps", sets: 3, repetitions: 12 },
+      { id: "cardio-march", name: "March and reach", sets: 3, repetitions: 16 },
+    ],
+  },
+];
+
+async function seed(): Promise<void> {
+  await database.$transaction(async (transaction) => {
+    for (const member of members) {
+      await transaction.member.upsert({
+        where: { id: member.id },
+        create: member,
+        update: { name: member.name, email: member.email },
+      });
+    }
+
+    for (const workout of workouts) {
+      const { exercises, ...details } = workout;
+      await transaction.workout.upsert({
+        where: { id: details.id },
+        create: details,
+        update: { name: details.name, durationMinutes: details.durationMinutes },
+      });
+
+      for (const exercise of exercises) {
+        const data = { ...exercise, workoutId: workout.id };
+        await transaction.exercise.upsert({
+          where: { id: exercise.id },
+          create: data,
+          update: data,
+        });
+      }
+    }
+  });
+  console.log("FitClass sample data saved.");
+}
+
+try {
+  await seed();
+} catch (error: unknown) {
+  console.error("Could not seed the database:", error);
+  process.exitCode = 1;
+} finally {
+  await database.$disconnect();
+}
