@@ -8,9 +8,10 @@ datasource db {
 }
 
 model Member {
-  id    String @id @default(cuid())
-  name  String
-  email String @unique
+  id           String @id @default(cuid())
+  name         String
+  email        String @unique
+  passwordHash String
 }
 
 model Workout {

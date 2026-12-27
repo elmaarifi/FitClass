@@ -1,13 +1,17 @@
 import express from "express";
 import type { ErrorRequestHandler } from "express";
+import { authRoutes } from "./routes/authRoutes.js";
 import { workoutRoutes } from "./routes/workoutRoutes.js";
 
 export const app = express();
+
+app.use(express.json({ limit: "16kb" }));
 
 app.get("/api/health", (_request, response) => {
   response.json({ status: "ok", message: "FitClass API is running" });
 });
 
+app.use("/api", authRoutes);
 app.use("/api/workouts", workoutRoutes);
 
 app.use((_request, response) => {
@@ -17,6 +21,11 @@ app.use((_request, response) => {
 const errorHandler: ErrorRequestHandler = (error: unknown, _request, response, next) => {
   if (response.headersSent) {
     next(error);
+    return;
+  }
+
+  if (error instanceof SyntaxError && "status" in error && error.status === 400) {
+    response.status(400).json({ error: "Invalid JSON body" });
     return;
   }
 

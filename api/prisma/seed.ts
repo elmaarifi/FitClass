@@ -1,9 +1,14 @@
 import { database } from "../src/db.js";
+import { hashPassword } from "../src/services/passwordService.js";
+
+// Local development only. See README.md for the documented demo credentials.
+const DEMO_PASSWORD = "FitClassDemo123!";
 
 const members = [
   { id: "member-001", name: "Lina Dervishi", email: "lina@example.com" },
   { id: "member-002", name: "Arta Krasniqi", email: "arta@example.com" },
   { id: "member-003", name: "Mira Hoxha", email: "mira@example.com" },
+  { id: "member-test", name: "Demo Member", email: "demo@fitclass.local" },
 ];
 
 const workouts = [
@@ -38,12 +43,14 @@ const workouts = [
 ];
 
 async function seed(): Promise<void> {
+  const passwordHash = await hashPassword(DEMO_PASSWORD);
+
   await database.$transaction(async (transaction) => {
     for (const member of members) {
       await transaction.member.upsert({
         where: { id: member.id },
-        create: member,
-        update: { name: member.name, email: member.email },
+        create: { ...member, passwordHash },
+        update: { name: member.name, email: member.email, passwordHash },
       });
     }
 

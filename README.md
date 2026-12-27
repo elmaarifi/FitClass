@@ -23,7 +23,7 @@ Run `npm run typecheck` to check both TypeScript projects and `npm run build` to
 
 Install PostgreSQL and start its server. In pgAdmin, create a database named `fitclass` and use a PostgreSQL account that can create tables in it. The account used by `prisma migrate dev` also needs permission to create a shadow database.
 
-Copy `api/.env.example` to `api/.env` if the file does not already exist. Replace `USER` and `PASSWORD` with your local database credentials. Update the host and port if needed. URL-encode special characters in the username or password. Keep `api/.env` private and out of Git.
+Copy `api/.env.example` to `api/.env` if the file does not already exist. Replace `USER` and `PASSWORD` with your local database credentials. Update the host and port if needed. URL-encode special characters in the username or password. Set `JWT_SECRET` to a random secret of at least 32 characters, for example with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. Keep `api/.env` private and out of Git.
 
 From the project root, run these commands after `npm install`.
 
@@ -37,7 +37,7 @@ npm run db:inspect --workspace api
 
 `db:deploy` applies the existing migration to the configured database. Use `npm run db:migrate --workspace api` during development when creating a new migration after a schema change.
 
-The seed uses fixed IDs and upserts, so running it again updates the same sample records. `db:inspect` prints members and workouts with their exercises. The health endpoint remains available at `http://localhost:3000/api/health`.
+The seed uses fixed IDs and upserts, so running it again updates the same sample records. Passwords are hashed with bcrypt (cost 12) before they are saved; no plain-text passwords or password hashes are returned by the API. `db:inspect` prints members and workouts with their exercises (without password hashes). The health endpoint remains available at `http://localhost:3000/api/health`.
 
 ## Workout API
 
@@ -46,3 +46,25 @@ Start the API and web app in separate terminals with `npm run dev:api` and `npm 
 The frontend defaults to `/api`, which Vite proxies to `http://localhost:3000` during development. To configure the base URL, copy `web/.env.example` to `web/.env` and edit `VITE_API_BASE_URL`. In production, configure your hosting server to forward `/api` to the API, or provide an API URL with an appropriate cross-origin configuration. Never put database credentials in frontend environment variables.
 
 The exercise form on Workouts adds a temporary item to the current page only. It does not write to PostgreSQL.
+
+## Authentication (local development)
+
+`POST /api/login` accepts `{ "email", "password" }`, verifies the password with bcrypt, and returns `{ "token", "member" }`, where `token` is an HS256 JWT that expires after 1 hour and `member` contains only `id`, `name`, and `email`. Invalid credentials return `401`; missing email or password returns `400`.
+
+The seed creates one local test account:
+
+- Email: `demo@fitclass.local`
+- Password: `FitClassDemo123!`
+
+This is a synthetic local development password only; do not reuse it for real accounts or commit it to `.env`. The other seeded sample members use the same local demo password.
+
+`GET /api/me` is a protected route used to verify authentication. Send `Authorization: Bearer <token>` to receive the signed-in member's public profile. Missing, malformed, invalid, or expired tokens return `401`. The JWT secret is read only from `JWT_SECRET` in `api/.env` on the server; it is never placed in frontend code.
+
+Example with curl:
+
+```bash
+curl -X POST http://localhost:3000/api/login -H "Content-Type: application/json" -d "{\"email\":\"demo@fitclass.local\",\"password\":\"FitClassDemo123!\"}"
+curl http://localhost:3000/api/me -H "Authorization: Bearer <token>"
+```
+
+In Postman, send a `POST` to `http://localhost:3000/api/login` with body type **raw / JSON** containing the email and password, copy `token` from the response, then create a `GET` request to `http://localhost:3000/api/me` with the **Authorization** tab set to **Bearer Token** and paste the token.

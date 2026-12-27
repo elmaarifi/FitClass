@@ -1,5 +1,13 @@
 import { app } from "./app.js";
+import { getJwtSecret } from "./config/auth.js";
 import { database } from "./db.js";
+
+try {
+  getJwtSecret();
+} catch (error: unknown) {
+  console.error(error instanceof Error ? error.message : "Invalid JWT configuration.");
+  process.exit(1);
+}
 
 const port = Number(process.env.PORT ?? 3000);
 
