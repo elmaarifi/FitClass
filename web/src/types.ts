@@ -5,6 +5,17 @@ export interface Member {
   fitnessGoal: string;
 }
 
+export interface AuthMember {
+  id: string;
+  name: string;
+  email: string;
+}
+
+export interface AuthSession {
+  token: string;
+  member: AuthMember;
+}
+
 export interface Exercise {
   id: string;
   name: string;

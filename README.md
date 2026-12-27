@@ -68,3 +68,7 @@ curl http://localhost:3000/api/me -H "Authorization: Bearer <token>"
 ```
 
 In Postman, send a `POST` to `http://localhost:3000/api/login` with body type **raw / JSON** containing the email and password, copy `token` from the response, then create a `GET` request to `http://localhost:3000/api/me` with the **Authorization** tab set to **Bearer Token** and paste the token.
+
+### Login screen
+
+Open `http://localhost:5173` to use the FitClass login screen (built with React Hook Form). Without a session, the Home, Workouts, and Profile pages redirect to `/login`. Sign in with the local demo account above; the app stores the JWT and member details in `localStorage` under `fitclass.auth`, sends `Authorization: Bearer <token>` on API requests, and verifies the session with `GET /api/me`. Use **Log out** in the header to clear the stored session and return to `/login`. No JWT secret is stored in frontend environment variables.

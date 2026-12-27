@@ -1,6 +1,5 @@
 import type { Exercise, Workout } from "../types";
-
-const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/+$/, "");
+import { apiFetch } from "./client";
 
 function isExercise(value: unknown): value is Exercise {
   if (typeof value !== "object" || value === null) return false;
@@ -21,7 +20,7 @@ function isWorkout(value: unknown): value is Workout {
 }
 
 export async function fetchWorkouts(signal: AbortSignal): Promise<Workout[]> {
-  const response = await fetch(`${apiBaseUrl}/workouts`, { signal });
+  const response = await apiFetch("/workouts", { signal });
   if (!response.ok) throw new Error(`Could not load workouts (HTTP ${response.status}).`);
 
   const data: unknown = await response.json();
