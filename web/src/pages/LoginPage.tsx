@@ -62,9 +62,9 @@ export function LoginPage() {
             <span>FitClass</span>
           </Link>
 
-          <div className="my-10">
-            <span className="inline-block text-5xl leading-none text-blush-300" aria-hidden="true">✳</span>
-            <p className="mt-6 text-[0.68rem] font-bold tracking-[0.16em] text-sage-200">WOMEN'S FITNESS MANAGEMENT</p>
+          <div className="my-8">
+            <img src="/movement-studio.svg" alt="" width="520" height="440" className="mx-auto mb-5 w-full max-w-64" />
+            <p className="text-[0.68rem] font-bold tracking-[0.16em] text-sage-200">FITCLASS MOVEMENT STUDIO</p>
             <h1 className="mt-3 font-display text-4xl font-normal leading-tight sm:text-5xl">Stronger, together.</h1>
             <p className="mt-5 max-w-sm text-sm leading-7 text-sage-100/90">
               Sign in to follow your workouts, stay connected with your group, and move at your own pace.

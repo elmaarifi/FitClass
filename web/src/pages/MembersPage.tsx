@@ -45,16 +45,22 @@ export function MembersPage() {
   });
 
   return (
-    <section className="space-y-10 py-10 sm:py-14" aria-labelledby="members-title">
+    <section className="space-y-8 py-10 sm:py-14" aria-labelledby="members-title">
       <div className="max-w-2xl">
-        <p className="mb-4 text-xs font-bold tracking-[0.16em] text-sage-700">TRAINER WORKSPACE</p>
-        <h1 id="members-title" className="font-display text-5xl font-normal leading-[0.98] tracking-tight text-sage-900 sm:text-6xl">Members</h1>
-        <p className="mt-5 text-base leading-7 text-muted">Create new member accounts and see who is part of FitClass.</p>
+        <p className="eyebrow"><span className="eyebrow-line" /> TRAINER WORKSPACE</p>
+        <h1 id="members-title" className="section-title">Member directory</h1>
+        <p className="mt-3 text-base leading-7 text-muted">Meet your FitClass community and manage new member accounts.</p>
       </div>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)]">
-        <div className="rounded-3xl border border-sage-900/10 bg-paper p-6 shadow-[0_24px_70px_rgb(51_75_64_/_7%)] sm:p-8">
-          <h2 className="font-display text-2xl font-normal text-sage-900">Member list</h2>
+      <div className="member-workspace">
+        <div className="directory-card">
+          <div className="directory-heading">
+            <div>
+              <p className="eyebrow">COMMUNITY</p>
+              <h2>Member list</h2>
+            </div>
+            {membersQuery.data && <span className="directory-count">{membersQuery.data.length} total</span>}
+          </div>
           {membersQuery.isPending ? (
             <p className="mt-6 text-sm text-muted">Loading members...</p>
           ) : membersQuery.isError ? (
@@ -64,12 +70,15 @@ export function MembersPage() {
           ) : membersQuery.data.length === 0 ? (
             <p className="mt-6 text-sm text-muted">No members yet. Create the first one with the form.</p>
           ) : (
-            <ul className="mt-6 divide-y divide-beige">
-              {membersQuery.data.map((member) => (
-                <li key={member.id} className="flex items-center justify-between gap-4 py-4">
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-sage-900">{member.name}</p>
-                    <p className="truncate text-xs text-muted">{member.email}</p>
+            <ul className="directory-list">
+              {membersQuery.data.map((member, index) => (
+                <li key={member.id} className="directory-row">
+                  <span className={`directory-avatar avatar-tone-${index % 3}`} aria-hidden="true">
+                    {member.name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="directory-name">{member.name}</p>
+                    <p className="directory-email">{member.email}</p>
                   </div>
                   <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold capitalize ${member.role === "trainer" ? "bg-blush-100 text-sage-900" : "bg-sage-200 text-sage-900"}`}>
                     {member.role}
@@ -81,13 +90,13 @@ export function MembersPage() {
         </div>
 
         <form
-          className="rounded-3xl border border-sage-900/10 bg-beige/40 p-6 sm:p-8"
+          className="member-form-card"
           onSubmit={(event) => { void onSubmit(event); }}
           noValidate
           aria-labelledby="create-member-title"
         >
-          <p className="mb-2 text-xs font-bold tracking-[0.16em] text-sage-700">NEW ACCOUNT</p>
-          <h2 id="create-member-title" className="font-display text-2xl font-normal text-sage-900">Create a member</h2>
+          <p className="eyebrow"><span className="eyebrow-line" /> NEW ACCOUNT</p>
+          <h2 id="create-member-title" className="member-form-title">Create a member</h2>
           <p className="mt-2 text-sm text-muted">New accounts are always created with the member role.</p>
 
           <div className="mt-6 space-y-4">

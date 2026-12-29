@@ -3,12 +3,14 @@ import { SiteHeader } from "./SiteHeader";
 
 export function AppLayout() {
   return (
-    <div className="min-h-screen bg-cream font-body text-ink">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-      <SiteHeader />
-      <main className="min-h-[calc(100vh-6rem)]">
-        <Outlet />
-      </main>
+    <div className="app-shell min-h-screen font-body text-ink">
+      <div className="header-wrap">
+        <div className="page-container"><SiteHeader /></div>
+      </div>
+      <div className="page-container">
+        <main className="min-h-[calc(100vh-10rem)]">
+          <Outlet />
+        </main>
       </div>
     </div>
   );

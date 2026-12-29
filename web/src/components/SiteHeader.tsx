@@ -11,7 +11,7 @@ export function SiteHeader() {
   }
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded-full px-3 py-2 text-sm font-semibold no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-700 ${isActive ? "bg-sage-200 text-sage-900" : "text-sage-700 hover:bg-sage-100"}`;
+    `studio-nav-link ${isActive ? "is-active" : ""}`;
 
   const navigation = member?.role === "trainer"
     ? [
@@ -27,12 +27,14 @@ export function SiteHeader() {
       ];
 
   return (
-    <header className="flex min-h-[5.75rem] flex-wrap items-center justify-between gap-3 border-b border-sage-900/10 py-4 sm:flex-nowrap">
-      <Link className="inline-flex items-center gap-3 text-xl font-bold tracking-tight text-sage-900 no-underline" to="/" aria-label="FitClass home">
-        <span className="grid size-9 place-items-center rounded-full bg-sage-900 font-display text-lg italic text-paper" aria-hidden="true">F</span>
-        <span>FitClass</span>
+    <header className="studio-header">
+      <Link className="studio-brand" to="/" aria-label="FitClass home">
+        <span className="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M9 28c2-11 7-17 20-19-1 12-7 20-20 19Z" stroke="currentColor" strokeWidth="2"/><path d="M8 32c5-10 11-15 20-22M15 22l1-7m4 3 7 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
+        </span>
+        <span className="flex flex-col leading-none"><span>FitClass</span><span className="brand-subtitle">MOVEMENT STUDIO</span></span>
       </Link>
-      <nav className="order-3 flex w-full items-center justify-center gap-1 sm:order-none sm:w-auto" aria-label="Main navigation">
+      <nav className="studio-nav" aria-label="Main navigation">
         {navigation.map((item) => (
           <NavLink key={item.to} to={item.to} end={item.end} className={navLinkClass}>{item.label}</NavLink>
         ))}
