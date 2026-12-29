@@ -1,6 +1,7 @@
 import express from "express";
 import type { ErrorRequestHandler } from "express";
 import { authRoutes } from "./routes/authRoutes.js";
+import { groupRoutes } from "./routes/groupRoutes.js";
 import { memberRoutes } from "./routes/memberRoutes.js";
 import { workoutRoutes } from "./routes/workoutRoutes.js";
 
@@ -15,6 +16,7 @@ app.get("/api/health", (_request, response) => {
 app.use("/api", authRoutes);
 app.use("/api/workouts", workoutRoutes);
 app.use("/api/members", memberRoutes);
+app.use("/api/groups", groupRoutes);
 
 app.use((_request, response) => {
   response.status(404).json({ error: "Route not found" });

@@ -13,11 +13,26 @@ enum Role {
 }
 
 model Member {
-  id           String @id @default(cuid())
-  name         String
-  email        String @unique
+  id          String          @id @default(cuid())
+  name        String
+  email       String          @unique
   passwordHash String
-  role         Role   @default(member)
+  role        Role            @default(member)
+  groupId     String?
+  group       TrainingGroup?  @relation("GroupMembers", fields: [groupId], references: [id], onDelete: SetNull)
+  ownedGroups TrainingGroup[] @relation("TrainerGroups")
+
+  @@index([groupId])
+}
+
+model TrainingGroup {
+  id        String   @id @default(cuid())
+  name      String
+  trainerId String
+  trainer   Member   @relation("TrainerGroups", fields: [trainerId], references: [id], onDelete: Restrict)
+  members   Member[] @relation("GroupMembers")
+
+  @@index([trainerId])
 }
 
 model Workout {

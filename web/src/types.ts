@@ -19,6 +19,14 @@ export interface AuthSession {
   member: AuthMember;
 }
 
+export interface TrainingGroup {
+  id: string;
+  name: string;
+  trainerId: string;
+  trainer: AuthMember;
+  members: AuthMember[];
+}
+
 export interface Exercise {
   id: string;
   name: string;

@@ -10,6 +10,28 @@ const members = [
   { id: "member-003", name: "Mira Hoxha", email: "mira@example.com", role: "member" as const },
   { id: "member-test", name: "Demo Member", email: "demo@fitclass.local", role: "member" as const },
   { id: "member-trainer", name: "Demo Trainer", email: "trainer@fitclass.local", role: "trainer" as const },
+  { id: "member-trainer-2", name: "Demo Trainer Two", email: "trainer2@fitclass.local", role: "trainer" as const },
+];
+
+const groups = [
+  {
+    id: "group-morning-strength",
+    name: "Morning Strength",
+    trainerId: "member-trainer",
+    memberIds: ["member-001", "member-test"],
+  },
+  {
+    id: "group-mobility-balance",
+    name: "Mobility & Balance",
+    trainerId: "member-trainer",
+    memberIds: ["member-002"],
+  },
+  {
+    id: "group-evening-flow",
+    name: "Evening Flow",
+    trainerId: "member-trainer-2",
+    memberIds: ["member-003"],
+  },
 ];
 
 const workouts = [
@@ -52,6 +74,20 @@ async function seed(): Promise<void> {
         where: { id: member.id },
         create: { ...member, passwordHash },
         update: { name: member.name, email: member.email, passwordHash, role: member.role },
+      });
+    }
+
+    for (const group of groups) {
+      await transaction.trainingGroup.upsert({
+        where: { id: group.id },
+        create: { id: group.id, name: group.name, trainerId: group.trainerId },
+        update: { name: group.name, trainerId: group.trainerId },
+      });
+
+      // Only assign the fixed seed member IDs; leave runtime-created members untouched.
+      await transaction.member.updateMany({
+        where: { id: { in: group.memberIds }, role: "member" },
+        data: { groupId: group.id },
       });
     }
 
