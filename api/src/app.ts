@@ -3,6 +3,7 @@ import type { ErrorRequestHandler } from "express";
 import { authRoutes } from "./routes/authRoutes.js";
 import { groupRoutes } from "./routes/groupRoutes.js";
 import { memberRoutes } from "./routes/memberRoutes.js";
+import { planRoutes } from "./routes/planRoutes.js";
 import { workoutRoutes } from "./routes/workoutRoutes.js";
 
 export const app = express();
@@ -17,6 +18,7 @@ app.use("/api", authRoutes);
 app.use("/api/workouts", workoutRoutes);
 app.use("/api/members", memberRoutes);
 app.use("/api/groups", groupRoutes);
+app.use("/api/plans", planRoutes);
 
 app.use((_request, response) => {
   response.status(404).json({ error: "Route not found" });

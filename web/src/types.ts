@@ -27,6 +27,19 @@ export interface TrainingGroup {
   members: AuthMember[];
 }
 
+export interface TrainingPlan {
+  id: string;
+  title: string;
+  description: string | null;
+  groupId: string;
+  createdAt: string;
+  updatedAt: string;
+  group: {
+    id: string;
+    name: string;
+  };
+}
+
 export interface Exercise {
   id: string;
   name: string;

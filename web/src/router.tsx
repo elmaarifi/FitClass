@@ -6,6 +6,7 @@ import { GroupsPage } from "./pages/GroupsPage";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
 import { MembersPage } from "./pages/MembersPage";
+import { PlansPage } from "./pages/PlansPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { WorkoutsPage } from "./pages/WorkoutsPage";
 
@@ -19,6 +20,7 @@ export function AppRoutes() {
         <Route path="profile" element={<ProfilePage />} />
         <Route path="members" element={<RequireRole roles={["trainer"]}><MembersPage /></RequireRole>} />
         <Route path="groups" element={<GroupsPage />} />
+        <Route path="plans" element={<PlansPage />} />
       </Route>
       <Route path="*" element={<LoginPage />} />
     </Routes>

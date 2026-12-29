@@ -26,13 +26,26 @@ model Member {
 }
 
 model TrainingGroup {
-  id        String   @id @default(cuid())
+  id        String         @id @default(cuid())
   name      String
   trainerId String
-  trainer   Member   @relation("TrainerGroups", fields: [trainerId], references: [id], onDelete: Restrict)
-  members   Member[] @relation("GroupMembers")
+  trainer   Member         @relation("TrainerGroups", fields: [trainerId], references: [id], onDelete: Restrict)
+  members   Member[]       @relation("GroupMembers")
+  plans     TrainingPlan[]
 
   @@index([trainerId])
+}
+
+model TrainingPlan {
+  id          String        @id @default(cuid())
+  title       String
+  description String?
+  groupId     String
+  group       TrainingGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([groupId])
 }
 
 model Workout {

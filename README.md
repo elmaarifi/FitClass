@@ -110,3 +110,24 @@ All `/api/groups` endpoints require `Authorization: Bearer <token>` (`401` other
 Validation rules: group `name` must be 1–80 characters (`400`), `memberIds` must contain only existing accounts with the `member` role (`400`, never trainer accounts), and assigning a member already in another trainer's group returns `409`. Out-of-scope group IDs return `404` so group IDs belonging to other users cannot be probed.
 
 In the web app both roles see **Groups** in the navigation and can open `/groups`. Trainers see their owned groups, create groups with React Hook Form, and add or remove members in their groups. Members see only their assigned group card (or a clear message if they are unassigned) and never see group creation or member management controls.
+
+## Training plans
+
+Each `TrainingPlan` belongs to exactly one `TrainingGroup` (`groupId` foreign key with `onDelete: Cascade` and an index on `groupId`), and a group can have many plans. Fields are `id`, `title` (1–120 characters), optional `description` (up to 1,000 characters, stored as `null` when empty), `groupId`, `createdAt`, and `updatedAt`. Plans are separate from the sample `Workout` records, and exercises on plans belong to Ticket 17 (not implemented here). Trainer ownership always comes from `plan.group.trainerId`, and user identity comes from `request.auth` after `requireAuth` and database-backed `requireRole`.
+
+The seed upserts three fixed demo plans without touching runtime-created plans:
+- `Strength Foundations` (`plan-morning-strength-base`) in `Morning Strength`
+- `Mobility & Stability Routine` (`plan-mobility-balance-base`) in `Mobility & Balance`
+- `Evening Unwind Plan` (`plan-evening-flow-base`) in `Evening Flow`
+
+All `/api/plans` endpoints require `Authorization: Bearer <token>` (`401` otherwise):
+
+| Endpoint | Trainer | Member | Unauthenticated |
+|---|---|---|---|
+| `GET /api/plans` | `200` — plans belonging only to groups they own | `200` — plans belonging only to their assigned group (`[]` if unassigned or group has none) | `401` |
+| `GET /api/plans/:id` | `200` only if the plan's group is theirs, else `404` | `200` only if the plan belongs to their group, else `404` | `401` |
+| `POST /api/plans` (`groupId`, `title`, optional `description`) | `201` only for a group they own; `404` if the group does not exist or belongs to another trainer | `403` | `401` |
+
+Invalid input (missing/blank `groupId` or `title`, `title` over 120 characters, non-string `description`, or `description` over 1,000 characters) returns `400`. Client-supplied `trainerId`, `memberId`, or `role` fields are ignored. Out-of-scope plan and group IDs return `404` so ownership and existence cannot be probed. Group ownership verification and plan creation run inside a single database transaction. Responses select only public group fields (`id`, `name`) and never expose `passwordHash`. Plan editing and deletion are intentionally not implemented in Ticket 16.
+
+In the web app both roles see **Plans** in the navigation and can open `/plans` (protected by `RequireAuth`). Trainers select one of their owned groups, see only that group's plans, create a plan with React Hook Form (with client and API validation errors), see the new plan immediately without a browser refresh, and open plan details. Members see only their assigned group's plans and open plan details in a read-only view; they never see the creation form. Unassigned members see a "not assigned to a group" empty state, while members whose group has no plans see a separate "no training plans for your group yet" empty state.

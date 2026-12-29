@@ -18,6 +18,7 @@ export function SiteHeader() {
         { to: "/", label: "Home", end: true },
         { to: "/workouts", label: "Workouts", end: false },
         { to: "/groups", label: "Groups", end: false },
+        { to: "/plans", label: "Plans", end: false },
         { to: "/members", label: "Members", end: false },
         { to: "/profile", label: "Profile", end: false },
       ]
@@ -25,6 +26,7 @@ export function SiteHeader() {
         { to: "/", label: "Home", end: true },
         { to: "/workouts", label: "Workouts", end: false },
         { to: "/groups", label: "Groups", end: false },
+        { to: "/plans", label: "Plans", end: false },
         { to: "/profile", label: "Profile", end: false },
       ];
 

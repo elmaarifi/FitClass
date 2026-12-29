@@ -3,7 +3,7 @@ import { database } from "../src/db.js";
 const publicMemberSelect = { id: true, name: true, email: true, role: true } as const;
 
 try {
-  const [members, workouts, exerciseCount, groups] = await Promise.all([
+  const [members, workouts, exerciseCount, groups, plans] = await Promise.all([
     database.member.findMany({
       select: { ...publicMemberSelect, groupId: true },
       orderBy: { id: "asc" },
@@ -20,6 +20,18 @@ try {
       },
       orderBy: { name: "asc" },
     }),
+    database.trainingPlan.findMany({
+      select: {
+        id: true,
+        title: true,
+        description: true,
+        groupId: true,
+        createdAt: true,
+        updatedAt: true,
+        group: { select: { id: true, name: true, trainerId: true } },
+      },
+      orderBy: { id: "asc" },
+    }),
   ]);
   console.log(
     JSON.stringify(
@@ -28,8 +40,10 @@ try {
         workoutCount: workouts.length,
         exerciseCount,
         groupCount: groups.length,
+        planCount: plans.length,
         members,
         groups,
+        plans,
         workouts,
       },
       null,

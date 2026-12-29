@@ -34,6 +34,27 @@ const groups = [
   },
 ];
 
+const plans = [
+  {
+    id: "plan-morning-strength-base",
+    title: "Strength Foundations",
+    description: "A progressive strength block for Morning Strength focused on squat, hinge, lunge, and core technique.",
+    groupId: "group-morning-strength",
+  },
+  {
+    id: "plan-mobility-balance-base",
+    title: "Mobility & Stability Routine",
+    description: "Gentle hip, spine, and shoulder mobility paired with balance practice for Mobility & Balance.",
+    groupId: "group-mobility-balance",
+  },
+  {
+    id: "plan-evening-flow-base",
+    title: "Evening Unwind Plan",
+    description: "Slow-paced evening flow and breathing practice to unwind at the end of the day.",
+    groupId: "group-evening-flow",
+  },
+];
+
 const workouts = [
   {
     id: "strength-balance",
@@ -88,6 +109,15 @@ async function seed(): Promise<void> {
       await transaction.member.updateMany({
         where: { id: { in: group.memberIds }, role: "member" },
         data: { groupId: group.id },
+      });
+    }
+
+    // Upsert only fixed seed plans; leave runtime-created plans untouched.
+    for (const plan of plans) {
+      await transaction.trainingPlan.upsert({
+        where: { id: plan.id },
+        create: plan,
+        update: { title: plan.title, description: plan.description, groupId: plan.groupId },
       });
     }
 
