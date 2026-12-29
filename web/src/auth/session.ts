@@ -6,7 +6,8 @@ export function isAuthMember(value: unknown): value is AuthMember {
   return typeof value === "object" && value !== null
     && "id" in value && typeof value.id === "string"
     && "name" in value && typeof value.name === "string"
-    && "email" in value && typeof value.email === "string";
+    && "email" in value && typeof value.email === "string"
+    && "role" in value && (value.role === "trainer" || value.role === "member");
 }
 
 export function isAuthSession(value: unknown): value is AuthSession {

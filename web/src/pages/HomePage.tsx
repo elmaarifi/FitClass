@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
-import { sampleMembers } from "../data/member";
-import { useWorkouts } from "../hooks/useWorkouts";
 import { WorkoutQueryMessage } from "../components/WorkoutQueryMessage";
+import { sampleMembers } from "../data/member";
+import { useAuth } from "../hooks/useAuth";
+import { useWorkouts } from "../hooks/useWorkouts";
 
 export function HomePage() {
   const query = useWorkouts();
+  const { member } = useAuth();
 
   return (
     <div className="space-y-12 py-10 sm:py-14">
@@ -20,6 +22,18 @@ export function HomePage() {
             <Link className="inline-flex min-h-11 items-center justify-center rounded-full bg-sage-900 px-5 py-3 text-sm font-bold text-paper no-underline transition-colors hover:bg-sage-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-700 focus-visible:ring-offset-2" to="/workouts">Explore workouts</Link>
             <Link className="inline-flex min-h-11 items-center justify-center rounded-full border border-sage-900/20 bg-paper/60 px-5 py-3 text-sm font-bold text-sage-900 no-underline transition-colors hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-700 focus-visible:ring-offset-2" to="/profile">View profile</Link>
           </div>
+          {member?.role === "trainer" && (
+            <p className="mt-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-sage-900/10 bg-paper/80 px-4 py-2 text-xs font-semibold text-sage-900">
+              <span className="rounded-full bg-blush-100 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider">Trainer space</span>
+              Create members and manage your accounts from <Link className="underline decoration-sage-700/40 underline-offset-4 hover:text-sage-700" to="/members">Members</Link>.
+            </p>
+          )}
+          {member?.role === "member" && (
+            <p className="mt-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-sage-900/10 bg-paper/80 px-4 py-2 text-xs font-semibold text-sage-900">
+              <span className="rounded-full bg-sage-200 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider">Member space</span>
+              Explore your workouts and keep your profile up to date.
+            </p>
+          )}
         </div>
 
         <aside className="rounded-3xl border border-sage-900/10 bg-paper p-7 shadow-[0_18px_50px_rgb(51_75_64_/_7%)]" aria-label="FitClass community message">

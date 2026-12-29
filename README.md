@@ -49,14 +49,14 @@ The exercise form on Workouts adds a temporary item to the current page only. It
 
 ## Authentication (local development)
 
-`POST /api/login` accepts `{ "email", "password" }`, verifies the password with bcrypt, and returns `{ "token", "member" }`, where `token` is an HS256 JWT that expires after 1 hour and `member` contains only `id`, `name`, and `email`. Invalid credentials return `401`; missing email or password returns `400`.
+`POST /api/login` accepts `{ "email", "password" }`, verifies the password with bcrypt, and returns `{ "token", "member" }`, where `token` is an HS256 JWT that expires after 1 hour and `member` contains only `id`, `name`, `email`, and `role`. Invalid credentials return `401`; missing email or password returns `400`.
 
-The seed creates one local test account:
+The seed creates two local test accounts (both with the same synthetic development password):
 
-- Email: `demo@fitclass.local`
-- Password: `FitClassDemo123!`
+- Member: `demo@fitclass.local` / `FitClassDemo123!` (role `member`)
+- Trainer: `trainer@fitclass.local` / `FitClassDemo123!` (role `trainer`)
 
-This is a synthetic local development password only; do not reuse it for real accounts or commit it to `.env`. The other seeded sample members use the same local demo password.
+This is a synthetic local development password only; do not reuse it for real accounts or commit it to `.env`. The other seeded sample members use the same local demo password and role `member`.
 
 `GET /api/me` is a protected route used to verify authentication. Send `Authorization: Bearer <token>` to receive the signed-in member's public profile. Missing, malformed, invalid, or expired tokens return `401`. The JWT secret is read only from `JWT_SECRET` in `api/.env` on the server; it is never placed in frontend code.
 
@@ -71,4 +71,17 @@ In Postman, send a `POST` to `http://localhost:3000/api/login` with body type **
 
 ### Login screen
 
-Open `http://localhost:5173` to use the FitClass login screen (built with React Hook Form). Without a session, the Home, Workouts, and Profile pages redirect to `/login`. Sign in with the local demo account above; the app stores the JWT and member details in `localStorage` under `fitclass.auth`, sends `Authorization: Bearer <token>` on API requests, and verifies the session with `GET /api/me`. Use **Log out** in the header to clear the stored session and return to `/login`. No JWT secret is stored in frontend environment variables.
+Open `http://localhost:5173` to use the FitClass login screen (built with React Hook Form). Without a session, the Home, Workouts, and Profile pages redirect to `/login`. Sign in with one of the local demo accounts above; the app stores the JWT and member details in `localStorage` under `fitclass.auth`, sends `Authorization: Bearer <token>` on API requests, and verifies the session with `GET /api/me`. Use **Log out** in the header to clear the stored session and return to `/login`. No JWT secret is stored in frontend environment variables.
+
+## Roles (trainer and member)
+
+There are exactly two roles: `trainer` and `member`. The role is stored on the `Member` record and included in the server-signed JWT. `requireAuth` returns `401` for missing or invalid tokens; `requireRole` reads the current role from PostgreSQL and returns `403` when the role is not allowed, so permissions cannot be bypassed through the frontend or a client-supplied `role` field.
+
+| Endpoint | Trainer | Member | Unauthenticated |
+|---|---|---|---|
+| `GET /api/members` | `200` | `403` | `401` |
+| `POST /api/members` (`name`, `email`, `password`, min 8 chars) | `201` | `403` | `401` |
+
+New accounts created through `POST /api/members` are always assigned `role: "member"`; their passwords are hashed with bcrypt and never returned. Passwords and roles cannot be set on registration by the client.
+
+In the web app, trainers see a **Members** navigation link and the `/members` screen to view and create members. Members do not see the trainer link or form; navigating directly to `/members` shows a clear 403 forbidden state. Home and Profile adapt their copy and role badge to the signed-in role. Tokens issued before roles were added are rejected on verification, so sign in again after pulling these changes.

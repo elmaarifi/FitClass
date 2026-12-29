@@ -5,10 +5,13 @@ export interface Member {
   fitnessGoal: string;
 }
 
+export type UserRole = "trainer" | "member";
+
 export interface AuthMember {
   id: string;
   name: string;
   email: string;
+  role: UserRole;
 }
 
 export interface AuthSession {

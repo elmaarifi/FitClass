@@ -1,3 +1,4 @@
+import type { Role } from "@prisma/client";
 import jwt from "jsonwebtoken";
 import { TOKEN_EXPIRES_IN, getJwtSecret } from "../config/auth.js";
 import { findMemberByEmail, findMemberById } from "../repositories/memberRepository.js";
@@ -8,6 +9,7 @@ export interface PublicMember {
   id: string;
   name: string;
   email: string;
+  role: Role;
 }
 
 export interface LoginResult {
@@ -15,11 +17,16 @@ export interface LoginResult {
   member: PublicMember;
 }
 
+function isRole(value: unknown): value is Role {
+  return value === "trainer" || value === "member";
+}
+
 export function toPublicMember(member: PublicMember): PublicMember {
   return {
     id: member.id,
     name: member.name,
     email: member.email,
+    role: member.role,
   };
 }
 
@@ -36,12 +43,13 @@ export function verifyAuthToken(token: string): AuthPayload {
   if (
     typeof decoded === "string" ||
     typeof decoded.memberId !== "string" ||
-    typeof decoded.email !== "string"
+    typeof decoded.email !== "string" ||
+    !isRole(decoded.role)
   ) {
     throw new Error("Invalid token payload");
   }
 
-  return { memberId: decoded.memberId, email: decoded.email };
+  return { memberId: decoded.memberId, email: decoded.email, role: decoded.role };
 }
 
 export async function authenticateMember(email: string, password: string): Promise<LoginResult | null> {
@@ -52,7 +60,7 @@ export async function authenticateMember(email: string, password: string): Promi
   }
 
   return {
-    token: signAuthToken({ memberId: member.id, email: member.email }),
+    token: signAuthToken({ memberId: member.id, email: member.email, role: member.role }),
     member: toPublicMember(member),
   };
 }

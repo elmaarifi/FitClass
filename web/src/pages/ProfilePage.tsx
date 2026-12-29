@@ -22,7 +22,7 @@ export function ProfilePage() {
         <div className="grid size-14 place-items-center rounded-full border-4 border-paper bg-sage-200 font-display text-base text-sage-900" aria-hidden="true">
           {displayName.split(" ").map((part) => part[0]).join("")}
         </div>
-        <p className="mt-6 text-[0.67rem] font-bold tracking-[0.13em] text-sage-700">FITCLASS MEMBER</p>
+        <p className="mt-6 text-[0.67rem] font-bold tracking-[0.13em] text-sage-700">FITCLASS {member ? member.role.toUpperCase() : "MEMBER"}</p>
         <h2 className="mt-2 font-display text-3xl font-normal tracking-tight text-sage-900">{displayName}</h2>
         <dl className="mt-6 border-t border-beige">
           <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 border-b border-beige py-4">
@@ -33,6 +33,12 @@ export function ProfilePage() {
             <dt className="text-sm text-muted">Email</dt>
             <dd className="m-0 min-w-0 break-all text-sm text-sage-900"><a className="underline decoration-sage-700/30 underline-offset-4 hover:decoration-sage-700" href={`mailto:${displayEmail}`}>{displayEmail}</a></dd>
           </div>
+          {member && (
+            <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 border-b border-beige py-4">
+              <dt className="text-sm text-muted">Role</dt>
+              <dd className="m-0 text-sm capitalize text-sage-900">{member.role}</dd>
+            </div>
+          )}
           <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 py-4">
             <dt className="text-sm text-muted">Focus</dt>
             <dd className="m-0 text-sm leading-6 text-sage-900">{sampleMember.fitnessGoal}</dd>

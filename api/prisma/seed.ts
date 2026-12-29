@@ -5,10 +5,11 @@ import { hashPassword } from "../src/services/passwordService.js";
 const DEMO_PASSWORD = "FitClassDemo123!";
 
 const members = [
-  { id: "member-001", name: "Lina Dervishi", email: "lina@example.com" },
-  { id: "member-002", name: "Arta Krasniqi", email: "arta@example.com" },
-  { id: "member-003", name: "Mira Hoxha", email: "mira@example.com" },
-  { id: "member-test", name: "Demo Member", email: "demo@fitclass.local" },
+  { id: "member-001", name: "Lina Dervishi", email: "lina@example.com", role: "member" as const },
+  { id: "member-002", name: "Arta Krasniqi", email: "arta@example.com", role: "member" as const },
+  { id: "member-003", name: "Mira Hoxha", email: "mira@example.com", role: "member" as const },
+  { id: "member-test", name: "Demo Member", email: "demo@fitclass.local", role: "member" as const },
+  { id: "member-trainer", name: "Demo Trainer", email: "trainer@fitclass.local", role: "trainer" as const },
 ];
 
 const workouts = [
@@ -50,7 +51,7 @@ async function seed(): Promise<void> {
       await transaction.member.upsert({
         where: { id: member.id },
         create: { ...member, passwordHash },
-        update: { name: member.name, email: member.email, passwordHash },
+        update: { name: member.name, email: member.email, passwordHash, role: member.role },
       });
     }
 

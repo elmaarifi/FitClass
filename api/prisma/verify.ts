@@ -2,7 +2,7 @@ import { database } from "../src/db.js";
 
 try {
   const [members, workouts, exerciseCount] = await Promise.all([
-    database.member.findMany({ select: { id: true, name: true, email: true }, orderBy: { id: "asc" } }),
+    database.member.findMany({ select: { id: true, name: true, email: true, role: true }, orderBy: { id: "asc" } }),
     database.workout.findMany({ include: { exercises: true }, orderBy: { id: "asc" } }),
     database.exercise.count(),
   ]);
